@@ -7,3 +7,8 @@ __pycache__/
 !.env.example
 .n8n/
 evidence/generated/
+
+# Python packaging output
+*.egg-info/
+build/
+dist/
