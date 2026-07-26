@@ -1,0 +1,40 @@
+services:
+  mock-ai:
+    build:
+      context: ./mock_service
+    environment:
+      PYTHONUNBUFFERED: "1"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/healthz', timeout=1)"]
+      interval: 10s
+      timeout: 2s
+      retries: 5
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  n8n:
+    image: n8nio/n8n:2.30.7
+    depends_on:
+      mock-ai:
+        condition: service_healthy
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    env_file:
+      - .env
+    environment:
+      DEMO_AI_SERVICE_URL: http://mock-ai:8081
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+      N8N_VERSION_NOTIFICATIONS_ENABLED: "false"
+    volumes:
+      - n8n_demo_data:/home/node/.n8n
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  n8n_demo_data:

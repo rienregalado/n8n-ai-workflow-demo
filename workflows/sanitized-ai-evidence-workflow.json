@@ -1,0 +1,433 @@
+{
+  "name": "DEMO - Synthetic AI Request Validation and Evidence",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "synthetic-ai-evidence",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920001",
+      "name": "Webhook - Synthetic AI Evidence",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -1320,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const body = ($json && typeof $json.body === 'object' && $json.body !== null) ? $json.body : ($json || {});\nconst rawPrompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';\nconst allowedModes = new Set(['general', 'status', 'incident_analysis']);\nconst mode = allowedModes.has(String(body.mode || 'general')) ? String(body.mode || 'general') : 'general';\nconst requestId = String(body.request_id || `demo-${$execution.id || Date.now()}`).slice(0, 120);\nconst errors = [];\nif (!rawPrompt) errors.push('prompt is required');\nif (rawPrompt.length > 4000) errors.push('prompt exceeds 4000 characters');\nreturn [{ json: {\n  valid: errors.length === 0,\n  status_code: errors.length ? 400 : 200,\n  errors,\n  request_id: requestId,\n  prompt: rawPrompt.slice(0, 4000),\n  mode,\n  received_at: new Date().toISOString(),\n  synthetic: true,\n  read_only: true,\n  context: {\n    sources: [\n      { source_id: 'src_ops_001', revision: 'rev-3', title: 'Synthetic readiness runbook' },\n      { source_id: 'src_ops_002', revision: 'rev-5', title: 'Synthetic context architecture' }\n    ]\n  }\n} }];"
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920002",
+      "name": "Normalize and Validate Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1100,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "input-valid-condition",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920003",
+      "name": "IF - Input Valid",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $('Normalize and Validate Input').item.json;\nreturn [{ json: {\n  ...input,\n  service_request: {\n    request_id: input.request_id,\n    mode: input.mode,\n    prompt: input.prompt,\n    read_only: true,\n    synthetic: true,\n    evidence: input.context.sources\n  }\n} }];"
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920004",
+      "name": "Build Mock Service Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -660,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.DEMO_AI_SERVICE_URL || 'http://mock-ai:8081') + '/v1/assist' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "content-type",
+              "value": "application/json"
+            },
+            {
+              "name": "X-Trace-ID",
+              "value": "={{ $json.request_id }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.service_request) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 10000,
+          "batching": {
+            "batch": {
+              "batchSize": 1,
+              "batchInterval": 250
+            }
+          }
+        }
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920005",
+      "name": "POST - Mock AI Service",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -440,
+        -120
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 500,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $('Normalize and Validate Input').item.json;\nconst response = $json || {};\nconst statusCode = Number(response.statusCode ?? response.status ?? 200);\nconst body = (response.body && typeof response.body === 'object') ? response.body : response;\nconst sources = Array.isArray(body.sources) ? body.sources.map(String) : [];\nconst output = typeof body.output === 'string' ? body.output.trim() : '';\nconst fingerprint = String(body.response_fingerprint || '');\nconst errors = [];\nif (statusCode < 200 || statusCode >= 300) errors.push(`service status ${statusCode}`);\nif (body.ok !== true) errors.push('service did not return ok=true');\nif (!output) errors.push('service output is empty');\nif (!/^[a-f0-9]{64}$/i.test(fingerprint)) errors.push('response_fingerprint is not SHA-256');\nif (!sources.includes('src_ops_001')) errors.push('required source src_ops_001 is absent');\nif (body.read_only !== true) errors.push('service did not affirm read_only=true');\nreturn [{ json: {\n  input,\n  service: {\n    status_code: statusCode,\n    ok: body.ok === true,\n    trace_id: String(body.trace_id || input.request_id).slice(0, 160),\n    model: String(body.model || 'unknown').slice(0, 160),\n    output: output.slice(0, 8000),\n    sources: sources.slice(0, 16),\n    response_fingerprint: fingerprint\n  },\n  valid: errors.length === 0,\n  validation_errors: errors,\n  validated_at: new Date().toISOString()\n} }];"
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920006",
+      "name": "Validate Mock Service Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -220,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "service-valid-condition",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920007",
+      "name": "IF - Service Response Valid",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $json;\nconst evidence = {\n  schema_version: '1.0',\n  evidence_id: `evidence-${state.input.request_id}`,\n  request_id: state.input.request_id,\n  status: 'accepted',\n  synthetic: true,\n  read_only: true,\n  received_at: state.input.received_at,\n  validated_at: state.validated_at,\n  mode: state.input.mode,\n  source_ids: state.service.sources,\n  trace_id: state.service.trace_id,\n  model: state.service.model,\n  response_fingerprint: state.service.response_fingerprint,\n  validation: { passed: true, errors: [] }\n};\nreturn [{ json: { ok: true, output: state.service.output, evidence } }];"
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920008",
+      "name": "Build Accepted Evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "content-type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920009",
+      "name": "Respond 200 - Accepted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        460,
+        -220
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $json;\nreturn [{ json: {\n  ok: false,\n  error: 'mock service response failed validation',\n  evidence: {\n    schema_version: '1.0',\n    evidence_id: `evidence-${state.input.request_id}`,\n    request_id: state.input.request_id,\n    status: 'rejected_service_response',\n    synthetic: true,\n    read_only: true,\n    trace_id: state.service.trace_id,\n    response_fingerprint: state.service.response_fingerprint || null,\n    validation: { passed: false, errors: state.validation_errors }\n  }\n} }];"
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920010",
+      "name": "Build Service Failure Evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 502,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "content-type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920011",
+      "name": "Respond 502 - Service Rejected",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        460,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $json;\nreturn [{ json: {\n  ok: false,\n  error: 'invalid request',\n  evidence: {\n    schema_version: '1.0',\n    evidence_id: `evidence-${input.request_id}`,\n    request_id: input.request_id,\n    status: 'rejected_input',\n    synthetic: true,\n    read_only: true,\n    validation: { passed: false, errors: input.errors }\n  }\n} }];"
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920012",
+      "name": "Build Input Rejection Evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -660,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "content-type",
+                "value": "application/json"
+              }
+            ]
+          }
+        }
+      },
+      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920013",
+      "name": "Respond 400 - Invalid Input",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        -440,
+        160
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook - Synthetic AI Evidence": {
+      "main": [
+        [
+          {
+            "node": "Normalize and Validate Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize and Validate Input": {
+      "main": [
+        [
+          {
+            "node": "IF - Input Valid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Input Valid": {
+      "main": [
+        [
+          {
+            "node": "Build Mock Service Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Input Rejection Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Mock Service Request": {
+      "main": [
+        [
+          {
+            "node": "POST - Mock AI Service",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "POST - Mock AI Service": {
+      "main": [
+        [
+          {
+            "node": "Validate Mock Service Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Mock Service Response": {
+      "main": [
+        [
+          {
+            "node": "IF - Service Response Valid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF - Service Response Valid": {
+      "main": [
+        [
+          {
+            "node": "Build Accepted Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Service Failure Evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Accepted Evidence": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 - Accepted",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Service Failure Evidence": {
+      "main": [
+        [
+          {
+            "node": "Respond 502 - Service Rejected",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Input Rejection Evidence": {
+      "main": [
+        [
+          {
+            "node": "Respond 400 - Invalid Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "saveManualExecutions": true,
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": true
+  },
+  "versionId": "9fd421e2-2caa-48ef-b96a-e6c5b9920099",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "synthetic-public-demo"
+  },
+  "tags": []
+}

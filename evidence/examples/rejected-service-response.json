@@ -1,0 +1,22 @@
+{
+  "ok": false,
+  "error": "mock service response failed validation",
+  "evidence": {
+    "schema_version": "1.0",
+    "evidence_id": "evidence-demo-service-invalid-001",
+    "request_id": "demo-service-invalid-001",
+    "status": "rejected_service_response",
+    "synthetic": true,
+    "read_only": true,
+    "trace_id": "demo-service-invalid-001",
+    "response_fingerprint": null,
+    "validation": {
+      "passed": false,
+      "errors": [
+        "service did not return ok=true",
+        "response_fingerprint is not SHA-256",
+        "required source src_ops_001 is absent"
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-07-26T22:26:42+00:00",
+  "request": {
+    "request_id": "demo-evidence-001",
+    "mode": "status",
+    "prompt": "Report the synthetic readiness evidence",
+    "read_only": true,
+    "synthetic": true,
+    "evidence": [
+      {
+        "source_id": "src_ops_001",
+        "revision": "rev-3"
+      },
+      {
+        "source_id": "src_ops_002",
+        "revision": "rev-5"
+      }
+    ]
+  },
+  "service_status": 200,
+  "service_response": {
+    "ok": true,
+    "output": "The synthetic readiness evidence is available from src_ops_001. This response is read-only, does not mutate a source, and should be reviewed with its trace and evidence record.",
+    "model": "synthetic-rule-model-v1",
+    "sources": [
+      "src_ops_001",
+      "src_ops_002"
+    ],
+    "response_fingerprint": "9798de59c8cdb96177afc9c5f53b090bf2516e7e8d6757ec256baa498870ead1",
+    "trace_id": "demo-evidence-001",
+    "read_only": true,
+    "synthetic": true
+  },
+  "workflow_validation": {
+    "passed": true,
+    "errors": []
+  },
+  "evidence_fingerprint": "1fb3ebe88c1531b683f88d0479dff5b86b5ba1430fee876a98db4cbe821df6f4"
+}

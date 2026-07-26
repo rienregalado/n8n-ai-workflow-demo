@@ -1,0 +1,13 @@
+LICENSE
+NOTICE.md
+README.md
+pyproject.toml
+mock_service/__init__.py
+mock_service/app.py
+n8n_ai_workflow_demo.egg-info/PKG-INFO
+n8n_ai_workflow_demo.egg-info/SOURCES.txt
+n8n_ai_workflow_demo.egg-info/dependency_links.txt
+n8n_ai_workflow_demo.egg-info/requires.txt
+n8n_ai_workflow_demo.egg-info/top_level.txt
+tests/test_mock_service.py
+tests/test_workflow.py
