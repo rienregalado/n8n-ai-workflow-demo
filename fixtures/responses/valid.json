@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "output": "The synthetic readiness evidence is grounded in src_ops_001 and src_ops_002.",
+  "model": "synthetic-rule-model-v2",
+  "sources": [
+    {
+      "source_id": "src_ops_001",
+      "source_revision": "rev-3",
+      "content_hash": "ce702f7e36b937ac090ab1391f7a7654970869921f42690bd909ee2922b0ba11",
+      "source_uri": "synthetic://runbooks/readiness"
+    },
+    {
+      "source_id": "src_ops_002",
+      "source_revision": "rev-5",
+      "content_hash": "c8e9f4920d7f997ed266aaef2ab42b14ee7a1776fd0d4e97b6e551fd5c3f9eeb",
+      "source_uri": "synthetic://architecture/context-plane"
+    }
+  ],
+  "response_fingerprint": "ba8b9b50355a8aca136f85e77b3e1d5f845749ef626f703a7c790de10383a5d7",
+  "trace_id": "demo-accepted-001",
+  "read_only": true,
+  "synthetic": true
+}

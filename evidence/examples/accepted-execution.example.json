@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "capture_kind": "example",
+  "captured_at": "2026-01-01T00:00:00Z",
+  "synthetic": true,
+  "read_only": true,
+  "scenario": "accepted",
+  "http_status": 200,
+  "request": {
+    "request_id": "demo-accepted-001",
+    "prompt": "Report the synthetic readiness evidence with source revisions.",
+    "mode": "status",
+    "scenario": "accepted"
+  },
+  "workflow_response": {
+    "ok": true,
+    "evidence": {
+      "schema_version": "2.0",
+      "evidence_id": "evidence-example-accepted",
+      "request_id": "example-accepted",
+      "status": "accepted",
+      "synthetic": true,
+      "read_only": true,
+      "received_at": "2026-01-01T00:00:00Z",
+      "completed_at": "2026-01-01T00:00:01Z",
+      "execution": {
+        "execution_id": "example-execution-accepted",
+        "execution_mode": "webhook",
+        "workflow_id": "demoAiEvidenceV110",
+        "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0"
+      },
+      "source_refs": [
+        {
+          "source_id": "src_ops_001",
+          "source_revision": "rev-3",
+          "content_hash": "ce702f7e36b937ac090ab1391f7a7654970869921f42690bd909ee2922b0ba11",
+          "source_uri": "synthetic://runbooks/readiness"
+        },
+        {
+          "source_id": "src_ops_002",
+          "source_revision": "rev-5",
+          "content_hash": "c8e9f4920d7f997ed266aaef2ab42b14ee7a1776fd0d4e97b6e551fd5c3f9eeb",
+          "source_uri": "synthetic://architecture/context-plane"
+        }
+      ],
+      "trace_id": "example-accepted",
+      "response_fingerprint": "ba8b9b50355a8aca136f85e77b3e1d5f845749ef626f703a7c790de10383a5d7",
+      "validation": {
+        "passed": true,
+        "errors": []
+      }
+    }
+  },
+  "execution": {
+    "execution_id": "example-execution-accepted",
+    "workflow_id": "demoAiEvidenceV110",
+    "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0",
+    "execution_mode": "webhook",
+    "status": "accepted",
+    "received_at": "2026-01-01T00:00:00Z",
+    "completed_at": "2026-01-01T00:00:01Z"
+  },
+  "trace_id": "example-accepted",
+  "source_refs": [
+    {
+      "source_id": "src_ops_001",
+      "source_revision": "rev-3",
+      "content_hash": "ce702f7e36b937ac090ab1391f7a7654970869921f42690bd909ee2922b0ba11",
+      "source_uri": "synthetic://runbooks/readiness"
+    },
+    {
+      "source_id": "src_ops_002",
+      "source_revision": "rev-5",
+      "content_hash": "c8e9f4920d7f997ed266aaef2ab42b14ee7a1776fd0d4e97b6e551fd5c3f9eeb",
+      "source_uri": "synthetic://architecture/context-plane"
+    }
+  ],
+  "response_fingerprint": "ba8b9b50355a8aca136f85e77b3e1d5f845749ef626f703a7c790de10383a5d7",
+  "evidence_fingerprint": "d749b8c3461393cf70d813bbe77880fb092e7fa9ff4df0b8fbcf58b65a9ea580"
+}

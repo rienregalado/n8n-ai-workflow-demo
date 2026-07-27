@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "capture_kind": "runtime",
+  "scenario": "accepted",
+  "captured_at": "2026-07-27T02:17:03.724091Z",
+  "http_status": 200,
+  "request": {
+    "request_id": "demo-accepted-001",
+    "prompt": "Report the synthetic readiness evidence with source revisions.",
+    "mode": "status",
+    "scenario": "accepted"
+  },
+  "workflow_response": {
+    "ok": true,
+    "output": "The synthetic readiness evidence is grounded in src_ops_001 and src_ops_002. The result is bounded, read-only, and must be reviewed with the returned trace, revisions, and content hashes.",
+    "evidence": {
+      "schema_version": "2.0",
+      "evidence_id": "evidence-demo-accepted-001",
+      "request_id": "demo-accepted-001",
+      "status": "accepted",
+      "synthetic": true,
+      "read_only": true,
+      "received_at": "2026-07-27T02:17:03.653Z",
+      "completed_at": "2026-07-27T02:17:03.723Z",
+      "mode": "status",
+      "execution": {
+        "execution_id": "2",
+        "execution_mode": "production",
+        "workflow_id": "demoAiEvidenceV110",
+        "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0"
+      },
+      "source_refs": [
+        {
+          "source_id": "src_ops_001",
+          "source_revision": "rev-3",
+          "content_hash": "ce702f7e36b937ac090ab1391f7a7654970869921f42690bd909ee2922b0ba11",
+          "source_uri": "synthetic://runbooks/readiness"
+        },
+        {
+          "source_id": "src_ops_002",
+          "source_revision": "rev-5",
+          "content_hash": "c8e9f4920d7f997ed266aaef2ab42b14ee7a1776fd0d4e97b6e551fd5c3f9eeb",
+          "source_uri": "synthetic://architecture/context-plane"
+        }
+      ],
+      "trace_id": "demo-accepted-001",
+      "model": "synthetic-rule-model-v2",
+      "response_fingerprint": "f31b1b46f39b187c12a382f8994e434c4a87dafcdfea62bd155276dd88443dbd",
+      "validation": {
+        "passed": true,
+        "errors": []
+      }
+    }
+  },
+  "execution": {
+    "execution_id": "2",
+    "workflow_id": "demoAiEvidenceV110",
+    "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0",
+    "execution_mode": "production",
+    "status": "accepted",
+    "received_at": "2026-07-27T02:17:03.653Z",
+    "completed_at": "2026-07-27T02:17:03.723Z"
+  },
+  "trace_id": "demo-accepted-001",
+  "source_refs": [
+    {
+      "source_id": "src_ops_001",
+      "source_revision": "rev-3",
+      "content_hash": "ce702f7e36b937ac090ab1391f7a7654970869921f42690bd909ee2922b0ba11",
+      "source_uri": "synthetic://runbooks/readiness"
+    },
+    {
+      "source_id": "src_ops_002",
+      "source_revision": "rev-5",
+      "content_hash": "c8e9f4920d7f997ed266aaef2ab42b14ee7a1776fd0d4e97b6e551fd5c3f9eeb",
+      "source_uri": "synthetic://architecture/context-plane"
+    }
+  ],
+  "response_fingerprint": "f31b1b46f39b187c12a382f8994e434c4a87dafcdfea62bd155276dd88443dbd",
+  "synthetic": true,
+  "read_only": true,
+  "evidence_fingerprint": "dd33eab79512712f2987db5891c7f88817f88dc500290b26233a120c2df457da"
+}

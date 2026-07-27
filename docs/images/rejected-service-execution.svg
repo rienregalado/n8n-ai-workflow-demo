@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="610" viewBox="0 0 1100 610">
+  <rect width="1100" height="610" rx="20" fill="#10141c"/>
+  <rect x="24" y="24" width="1052" height="562" rx="16" fill="#171d28" stroke="#39445a"/>
+  <text x="48" y="62" class="title">Rejected service response</text>
+  <style>
+    .title { fill: #f4f7fb; font: 700 25px system-ui, sans-serif; }
+    .label { fill: #9fb0c8; font: 600 17px system-ui, sans-serif; }
+    .value { fill: #e8edf5; font: 16px ui-monospace, SFMono-Regular, Consolas, monospace; }
+  </style>
+  <text x="48" y="98" class="label">Scenario</text><text x="245" y="98" class="value">rejected_service_response</text><text x="48" y="140" class="label">HTTP status</text><text x="245" y="140" class="value">502</text><text x="48" y="182" class="label">Execution ID</text><text x="245" y="182" class="value">4</text><text x="48" y="224" class="label">Workflow ID</text><text x="245" y="224" class="value">demoAiEvidenceV110</text><text x="48" y="266" class="label">Execution mode</text><text x="245" y="266" class="value">production</text><text x="48" y="308" class="label">Result</text><text x="245" y="308" class="value">rejected_service_response</text><text x="48" y="350" class="label">Trace ID</text><text x="245" y="350" class="value">demo-rejected-service-001</text><text x="48" y="392" class="label">Source count</text><text x="245" y="392" class="value">2</text><text x="48" y="434" class="label">Evidence fingerprint</text><text x="245" y="434" class="value">cf0efeaf1edf47be47de33e904d027c6e4774d8958eb53dc11dafce642937eb8</text><text x="48" y="476" class="label">Synthetic</text><text x="245" y="476" class="value">True</text><text x="48" y="518" class="label">Read only</text><text x="245" y="518" class="value">True</text>
+</svg>

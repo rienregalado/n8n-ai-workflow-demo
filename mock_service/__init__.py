@@ -1,1 +1,1 @@
-"""Synthetic local service used by the n8n demo."""
+"""Synthetic read-only service used by the public n8n demonstration."""

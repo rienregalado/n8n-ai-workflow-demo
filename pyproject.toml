@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "n8n-ai-workflow-demo"
-version = "1.0.0"
-description = "Validation and local mock support for a sanitized n8n AI evidence workflow."
+version = "1.1.0"
+description = "Reproducible validation, mock service, and runtime evidence for a sanitized n8n AI workflow."
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
@@ -13,10 +13,14 @@ authors = [{name = "Rien Regalado"}]
 dependencies = []
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10"]
+dev = [
+  "jsonschema>=4.23,<5",
+  "pytest>=8,<10",
+]
 
 [tool.setuptools]
-packages = ["mock_service"]
+packages = ["mock_service", "scripts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = "-ra"

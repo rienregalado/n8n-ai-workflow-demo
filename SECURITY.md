@@ -1,8 +1,11 @@
-# Security Policy
+# Security policy
 
-Do not add exported production credentials, webhook secrets, execution data,
-private endpoints, customer prompts, or raw logs. Keep the workflow inactive on
-import and review every node before local activation.
+This public repository accepts only synthetic data and local-only services.
+Never submit credentials, webhook secrets, customer prompts, private endpoint
+names, tenant identifiers, production workflow exports, or raw private logs.
 
-The included Compose stack is for local demonstration only. Report suspected
-vulnerabilities through GitHub private vulnerability reporting when enabled.
+Report suspected vulnerabilities through GitHub private vulnerability reporting
+when available. Do not place sensitive details in a public issue.
+
+The Compose stack is a demonstration environment, not a production deployment
+reference. Its placeholder encryption key must never be reused.

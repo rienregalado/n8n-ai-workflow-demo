@@ -1,14 +1,19 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
 .env
 .env.*
 !.env.example
 .n8n/
-evidence/generated/
-
-# Python packaging output
 *.egg-info/
 build/
 dist/
+failed-ci-log.txt
+playwright/.auth/
+test-results/
+
+# Runtime evidence is intentionally generated, reviewed, and then committed.
+evidence/runtime/*.local.json

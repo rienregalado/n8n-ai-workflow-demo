@@ -1,27 +1,29 @@
 {
-  "name": "DEMO - Synthetic AI Request Validation and Evidence",
+  "id": "demoAiEvidenceV110",
+  "name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
-        "path": "synthetic-ai-evidence",
+        "path": "synthetic-ai-evidence-v2",
         "responseMode": "responseNode",
         "options": {}
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920001",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000001",
       "name": "Webhook - Synthetic AI Evidence",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
       "position": [
         -1320,
         0
-      ]
+      ],
+      "webhookId": "synthetic-ai-evidence-v2"
     },
     {
       "parameters": {
-        "jsCode": "const body = ($json && typeof $json.body === 'object' && $json.body !== null) ? $json.body : ($json || {});\nconst rawPrompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';\nconst allowedModes = new Set(['general', 'status', 'incident_analysis']);\nconst mode = allowedModes.has(String(body.mode || 'general')) ? String(body.mode || 'general') : 'general';\nconst requestId = String(body.request_id || `demo-${$execution.id || Date.now()}`).slice(0, 120);\nconst errors = [];\nif (!rawPrompt) errors.push('prompt is required');\nif (rawPrompt.length > 4000) errors.push('prompt exceeds 4000 characters');\nreturn [{ json: {\n  valid: errors.length === 0,\n  status_code: errors.length ? 400 : 200,\n  errors,\n  request_id: requestId,\n  prompt: rawPrompt.slice(0, 4000),\n  mode,\n  received_at: new Date().toISOString(),\n  synthetic: true,\n  read_only: true,\n  context: {\n    sources: [\n      { source_id: 'src_ops_001', revision: 'rev-3', title: 'Synthetic readiness runbook' },\n      { source_id: 'src_ops_002', revision: 'rev-5', title: 'Synthetic context architecture' }\n    ]\n  }\n} }];"
+        "jsCode": "const body = ($json && typeof $json.body === 'object' && $json.body !== null) ? $json.body : ($json || {});\nconst bodySize = JSON.stringify(body).length;\nconst rawPrompt = typeof body.prompt === 'string' ? body.prompt.trim() : '';\nconst allowedModes = new Set(['general', 'status', 'incident_analysis']);\nconst requestedMode = String(body.mode || 'general').trim().toLowerCase();\nconst mode = allowedModes.has(requestedMode) ? requestedMode : 'general';\nconst allowedScenarios = new Set(['accepted', 'invalid_service_response']);\nconst scenario = String(body.scenario || 'accepted').trim().toLowerCase();\nconst suppliedRequestId = String(body.request_id || '').trim();\nconst safeRequestId = /^[A-Za-z0-9._:-]{1,120}$/.test(suppliedRequestId)\n  ? suppliedRequestId\n  : `demo-${$execution.id || Date.now()}`;\nconst errors = [];\nif (bodySize > 12000) errors.push('request body exceeds 12000 characters');\nif (!rawPrompt) errors.push('prompt is required');\nif (rawPrompt.length > 4000) errors.push('prompt exceeds 4000 characters');\nif (!allowedModes.has(requestedMode)) errors.push('unsupported mode');\nif (!allowedScenarios.has(scenario)) errors.push('unsupported scenario');\nreturn [{ json: {\n  valid: errors.length === 0,\n  status_code: errors.length ? 400 : 200,\n  errors,\n  request_id: safeRequestId,\n  prompt: rawPrompt.slice(0, 4000),\n  mode,\n  scenario: allowedScenarios.has(scenario) ? scenario : 'accepted',\n  received_at: new Date().toISOString(),\n  synthetic: true,\n  read_only: true,\n  execution: {\n    execution_id: String($execution.id || 'unknown'),\n    execution_mode: String($execution.mode || 'unknown'),\n    workflow_id: String($workflow.id || 'unknown'),\n    workflow_name: String($workflow.name || 'unknown')\n  },\n  context: {\n    source_refs: [\n      {\n        source_id: 'src_ops_001',\n        source_revision: 'rev-3',\n        content_hash: 'ce702f7e36b937ac090ab1391f7a7654970869921f42690bd909ee2922b0ba11',\n        source_uri: 'synthetic://runbooks/readiness'\n      },\n      {\n        source_id: 'src_ops_002',\n        source_revision: 'rev-5',\n        content_hash: 'c8e9f4920d7f997ed266aaef2ab42b14ee7a1776fd0d4e97b6e551fd5c3f9eeb',\n        source_uri: 'synthetic://architecture/context-plane'\n      }\n    ]\n  }\n} }];"
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920002",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000002",
       "name": "Normalize and Validate Input",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -55,7 +57,7 @@
         },
         "options": {}
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920003",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000003",
       "name": "IF - Input Valid",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -66,9 +68,9 @@
     },
     {
       "parameters": {
-        "jsCode": "const input = $('Normalize and Validate Input').item.json;\nreturn [{ json: {\n  ...input,\n  service_request: {\n    request_id: input.request_id,\n    mode: input.mode,\n    prompt: input.prompt,\n    read_only: true,\n    synthetic: true,\n    evidence: input.context.sources\n  }\n} }];"
+        "jsCode": "const input = $('Normalize and Validate Input').item.json;\nreturn [{ json: {\n  ...input,\n  service_request: {\n    request_id: input.request_id,\n    mode: input.mode,\n    scenario: input.scenario,\n    prompt: input.prompt,\n    read_only: true,\n    synthetic: true,\n    source_refs: input.context.source_refs.slice(0, 8)\n  }\n} }];"
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920004",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000004",
       "name": "Build Mock Service Request",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -114,7 +116,7 @@
           }
         }
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920005",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000005",
       "name": "POST - Mock AI Service",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
@@ -129,9 +131,9 @@
     },
     {
       "parameters": {
-        "jsCode": "const input = $('Normalize and Validate Input').item.json;\nconst response = $json || {};\nconst statusCode = Number(response.statusCode ?? response.status ?? 200);\nconst body = (response.body && typeof response.body === 'object') ? response.body : response;\nconst sources = Array.isArray(body.sources) ? body.sources.map(String) : [];\nconst output = typeof body.output === 'string' ? body.output.trim() : '';\nconst fingerprint = String(body.response_fingerprint || '');\nconst errors = [];\nif (statusCode < 200 || statusCode >= 300) errors.push(`service status ${statusCode}`);\nif (body.ok !== true) errors.push('service did not return ok=true');\nif (!output) errors.push('service output is empty');\nif (!/^[a-f0-9]{64}$/i.test(fingerprint)) errors.push('response_fingerprint is not SHA-256');\nif (!sources.includes('src_ops_001')) errors.push('required source src_ops_001 is absent');\nif (body.read_only !== true) errors.push('service did not affirm read_only=true');\nreturn [{ json: {\n  input,\n  service: {\n    status_code: statusCode,\n    ok: body.ok === true,\n    trace_id: String(body.trace_id || input.request_id).slice(0, 160),\n    model: String(body.model || 'unknown').slice(0, 160),\n    output: output.slice(0, 8000),\n    sources: sources.slice(0, 16),\n    response_fingerprint: fingerprint\n  },\n  valid: errors.length === 0,\n  validation_errors: errors,\n  validated_at: new Date().toISOString()\n} }];"
+        "jsCode": "const input = $('Normalize and Validate Input').item.json;\nconst response = $json || {};\nconst statusCode = Number(response.statusCode ?? response.status ?? 200);\nconst body = (response.body && typeof response.body === 'object') ? response.body : response;\nconst sources = Array.isArray(body.sources) ? body.sources.slice(0, 8) : [];\nconst responseSize = JSON.stringify(body).length;\nconst output = typeof body.output === 'string' ? body.output.trim() : '';\nconst fingerprint = String(body.response_fingerprint || '').toLowerCase();\nconst errors = [];\nconst expectedFingerprint = 'f31b1b46f39b187c12a382f8994e434c4a87dafcdfea62bd155276dd88443dbd';\nif (responseSize > 16000) errors.push('service response exceeds 16000 characters');\nif (statusCode < 200 || statusCode >= 300) errors.push(`service status ${statusCode}`);\nif (body.ok !== true) errors.push('service did not return ok=true');\nif (!output) errors.push('service output is empty');\nif (output.length > 8000) errors.push('service output exceeds 8000 characters');\nif (!/^[a-f0-9]{64}$/.test(fingerprint)) errors.push('response_fingerprint is not SHA-256');\nelse if (fingerprint !== expectedFingerprint) errors.push('response_fingerprint does not match the bounded synthetic output');\nif (body.read_only !== true) errors.push('service did not affirm read_only=true');\nif (body.synthetic !== true) errors.push('service did not affirm synthetic=true');\nconst required = new Map(input.context.source_refs.map(item => [item.source_id, item]));\nfor (const requiredId of ['src_ops_001', 'src_ops_002']) {\n  const candidate = sources.find(item => item && item.source_id === requiredId);\n  const expected = required.get(requiredId);\n  if (!candidate) errors.push(`required source ${requiredId} is absent`);\n  else {\n    if (candidate.source_revision !== expected.source_revision) errors.push(`source revision mismatch for ${requiredId}`);\n    if (candidate.content_hash !== expected.content_hash) errors.push(`content hash mismatch for ${requiredId}`);\n    if (candidate.source_uri !== expected.source_uri) errors.push(`source URI mismatch for ${requiredId}`);\n  }\n}\nreturn [{ json: {\n  input,\n  service: {\n    status_code: statusCode,\n    ok: body.ok === true,\n    trace_id: String(body.trace_id || input.request_id).slice(0, 160),\n    model: String(body.model || 'unknown').slice(0, 160),\n    output: output.slice(0, 8000),\n    sources,\n    response_fingerprint: fingerprint\n  },\n  valid: errors.length === 0,\n  validation_errors: errors,\n  validated_at: new Date().toISOString()\n} }];"
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920006",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000006",
       "name": "Validate Mock Service Response",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -165,7 +167,7 @@
         },
         "options": {}
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920007",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000007",
       "name": "IF - Service Response Valid",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
@@ -176,9 +178,9 @@
     },
     {
       "parameters": {
-        "jsCode": "const state = $json;\nconst evidence = {\n  schema_version: '1.0',\n  evidence_id: `evidence-${state.input.request_id}`,\n  request_id: state.input.request_id,\n  status: 'accepted',\n  synthetic: true,\n  read_only: true,\n  received_at: state.input.received_at,\n  validated_at: state.validated_at,\n  mode: state.input.mode,\n  source_ids: state.service.sources,\n  trace_id: state.service.trace_id,\n  model: state.service.model,\n  response_fingerprint: state.service.response_fingerprint,\n  validation: { passed: true, errors: [] }\n};\nreturn [{ json: { ok: true, output: state.service.output, evidence } }];"
+        "jsCode": "const state = $json;\nconst evidence = {\n  schema_version: '2.0',\n  evidence_id: `evidence-${state.input.request_id}`,\n  request_id: state.input.request_id,\n  status: 'accepted',\n  synthetic: true,\n  read_only: true,\n  received_at: state.input.received_at,\n  completed_at: new Date().toISOString(),\n  mode: state.input.mode,\n  execution: state.input.execution,\n  source_refs: state.service.sources,\n  trace_id: state.service.trace_id,\n  model: state.service.model,\n  response_fingerprint: state.service.response_fingerprint,\n  validation: { passed: true, errors: [] }\n};\nreturn [{ json: { ok: true, output: state.service.output, evidence } }];"
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920008",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000008",
       "name": "Build Accepted Evidence",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -198,12 +200,20 @@
               {
                 "name": "content-type",
                 "value": "application/json"
+              },
+              {
+                "name": "cache-control",
+                "value": "no-store"
+              },
+              {
+                "name": "x-content-type-options",
+                "value": "nosniff"
               }
             ]
           }
         }
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920009",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000009",
       "name": "Respond 200 - Accepted",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.4,
@@ -214,9 +224,9 @@
     },
     {
       "parameters": {
-        "jsCode": "const state = $json;\nreturn [{ json: {\n  ok: false,\n  error: 'mock service response failed validation',\n  evidence: {\n    schema_version: '1.0',\n    evidence_id: `evidence-${state.input.request_id}`,\n    request_id: state.input.request_id,\n    status: 'rejected_service_response',\n    synthetic: true,\n    read_only: true,\n    trace_id: state.service.trace_id,\n    response_fingerprint: state.service.response_fingerprint || null,\n    validation: { passed: false, errors: state.validation_errors }\n  }\n} }];"
+        "jsCode": "const state = $json;\nreturn [{ json: {\n  ok: false,\n  error: 'mock service response failed validation',\n  evidence: {\n    schema_version: '2.0',\n    evidence_id: `evidence-${state.input.request_id}`,\n    request_id: state.input.request_id,\n    status: 'rejected_service_response',\n    synthetic: true,\n    read_only: true,\n    received_at: state.input.received_at,\n    completed_at: new Date().toISOString(),\n    execution: state.input.execution,\n    source_refs: state.input.context.source_refs,\n    trace_id: state.service.trace_id,\n    response_fingerprint: /^[a-f0-9]{64}$/i.test(state.service.response_fingerprint || '') ? state.service.response_fingerprint : null,\n    validation: { passed: false, errors: state.validation_errors }\n  }\n} }];"
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920010",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000010",
       "name": "Build Service Failure Evidence",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -236,12 +246,20 @@
               {
                 "name": "content-type",
                 "value": "application/json"
+              },
+              {
+                "name": "cache-control",
+                "value": "no-store"
+              },
+              {
+                "name": "x-content-type-options",
+                "value": "nosniff"
               }
             ]
           }
         }
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920011",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000011",
       "name": "Respond 502 - Service Rejected",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.4,
@@ -252,9 +270,9 @@
     },
     {
       "parameters": {
-        "jsCode": "const input = $json;\nreturn [{ json: {\n  ok: false,\n  error: 'invalid request',\n  evidence: {\n    schema_version: '1.0',\n    evidence_id: `evidence-${input.request_id}`,\n    request_id: input.request_id,\n    status: 'rejected_input',\n    synthetic: true,\n    read_only: true,\n    validation: { passed: false, errors: input.errors }\n  }\n} }];"
+        "jsCode": "const input = $json;\nreturn [{ json: {\n  ok: false,\n  error: 'invalid request',\n  evidence: {\n    schema_version: '2.0',\n    evidence_id: `evidence-${input.request_id}`,\n    request_id: input.request_id,\n    status: 'rejected_input',\n    synthetic: true,\n    read_only: true,\n    received_at: input.received_at,\n    completed_at: new Date().toISOString(),\n    execution: input.execution,\n    source_refs: [],\n    trace_id: input.request_id,\n    response_fingerprint: null,\n    validation: { passed: false, errors: input.errors }\n  }\n} }];"
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920012",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000012",
       "name": "Build Input Rejection Evidence",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -274,12 +292,20 @@
               {
                 "name": "content-type",
                 "value": "application/json"
+              },
+              {
+                "name": "cache-control",
+                "value": "no-store"
+              },
+              {
+                "name": "x-content-type-options",
+                "value": "nosniff"
               }
             ]
           }
         }
       },
-      "id": "9fd421e2-2caa-48ef-b96a-e6c5b9920013",
+      "id": "4d8edc40-6de0-4e77-a4ad-000000000013",
       "name": "Respond 400 - Invalid Input",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.4,
@@ -424,10 +450,10 @@
     "saveDataSuccessExecution": "all",
     "saveExecutionProgress": true
   },
-  "versionId": "9fd421e2-2caa-48ef-b96a-e6c5b9920099",
+  "versionId": "4d8edc40-6de0-4e77-a4ad-000000000099",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "synthetic-public-demo"
+    "instanceId": "synthetic-public-demo-v110"
   },
   "tags": []
 }

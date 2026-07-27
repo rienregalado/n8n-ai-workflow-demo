@@ -1,0 +1,257 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/execution-evidence.schema.json",
+  "title": "Synthetic n8n runtime execution evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "capture_kind",
+    "scenario",
+    "captured_at",
+    "http_status",
+    "request",
+    "workflow_response",
+    "execution",
+    "trace_id",
+    "source_refs",
+    "response_fingerprint",
+    "evidence_fingerprint",
+    "synthetic",
+    "read_only"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "capture_kind": {
+      "enum": [
+        "example",
+        "runtime"
+      ]
+    },
+    "scenario": {
+      "enum": [
+        "accepted",
+        "rejected_input",
+        "rejected_service_response"
+      ]
+    },
+    "captured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "http_status": {
+      "type": "integer",
+      "enum": [
+        200,
+        400,
+        502
+      ]
+    },
+    "request": {
+      "type": "object"
+    },
+    "workflow_response": {
+      "type": "object"
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_id",
+        "workflow_id",
+        "workflow_name",
+        "execution_mode",
+        "status",
+        "received_at",
+        "completed_at"
+      ],
+      "properties": {
+        "execution_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "workflow_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "workflow_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "execution_mode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "rejected_input",
+            "rejected_service_response"
+          ]
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "source_refs": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "source_revision",
+          "content_hash",
+          "source_uri"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "source_revision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "content_hash": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "source_uri": {
+            "type": "string",
+            "pattern": "^synthetic://",
+            "maxLength": 300
+          },
+          "additionalProperties": true
+        },
+        "additionalProperties": false
+      }
+    },
+    "response_fingerprint": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "evidence_fingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "read_only": {
+      "const": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scenario": {
+            "const": "accepted"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_refs": {
+            "minItems": 2
+          },
+          "response_fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "http_status": {
+            "const": 200
+          },
+          "execution": {
+            "properties": {
+              "status": {
+                "const": "accepted"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scenario": {
+            "const": "rejected_input"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_refs": {
+            "maxItems": 0
+          },
+          "response_fingerprint": {
+            "type": "null"
+          },
+          "http_status": {
+            "const": 400
+          },
+          "execution": {
+            "properties": {
+              "status": {
+                "const": "rejected_input"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scenario": {
+            "const": "rejected_service_response"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "source_refs": {
+            "minItems": 2
+          },
+          "response_fingerprint": {
+            "type": "null"
+          },
+          "http_status": {
+            "const": 502
+          },
+          "execution": {
+            "properties": {
+              "status": {
+                "const": "rejected_service_response"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

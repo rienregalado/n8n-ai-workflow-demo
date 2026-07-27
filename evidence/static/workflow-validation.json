@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0",
+  "validator": "workflow-static",
+  "workflow": "workflows/sanitized-ai-evidence-workflow.json",
+  "passed": true,
+  "checks": {
+    "node_count": 13,
+    "unique_node_names": true,
+    "unique_node_ids": true,
+    "connections_resolve": true,
+    "inactive_on_import": true,
+    "no_private_ipv4": true,
+    "no_credential_references": true,
+    "single_bounded_webhook": true,
+    "bounded_http_nodes": true,
+    "terminal_response_contracts": true,
+    "terminal_responses_present": true,
+    "all_terminal_branches_reachable": true,
+    "evidence_contract_tokens": true
+  },
+  "errors": []
+}
