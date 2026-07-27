@@ -1,0 +1,6 @@
+{
+  "request_id": "demo-rejected-service-001",
+  "prompt": "Return a deliberately invalid synthetic service contract.",
+  "mode": "incident_analysis",
+  "scenario": "invalid_service_response"
+}

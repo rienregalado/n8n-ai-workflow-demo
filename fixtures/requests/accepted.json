@@ -1,0 +1,6 @@
+{
+  "request_id": "demo-accepted-001",
+  "prompt": "Report the synthetic readiness evidence with source revisions.",
+  "mode": "status",
+  "scenario": "accepted"
+}

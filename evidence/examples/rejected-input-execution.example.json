@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "capture_kind": "example",
+  "captured_at": "2026-01-01T00:00:00Z",
+  "synthetic": true,
+  "read_only": true,
+  "scenario": "rejected_input",
+  "http_status": 400,
+  "request": {
+    "request_id": "demo-rejected-input-001",
+    "prompt": "",
+    "mode": "status",
+    "scenario": "accepted"
+  },
+  "workflow_response": {
+    "ok": false,
+    "evidence": {
+      "schema_version": "2.0",
+      "evidence_id": "evidence-example-rejected_input",
+      "request_id": "example-rejected_input",
+      "status": "rejected_input",
+      "synthetic": true,
+      "read_only": true,
+      "received_at": "2026-01-01T00:00:00Z",
+      "completed_at": "2026-01-01T00:00:01Z",
+      "execution": {
+        "execution_id": "example-execution-rejected_input",
+        "execution_mode": "webhook",
+        "workflow_id": "demoAiEvidenceV110",
+        "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0"
+      },
+      "source_refs": [],
+      "trace_id": "example-rejected_input",
+      "response_fingerprint": null,
+      "validation": {
+        "passed": false,
+        "errors": [
+          "synthetic example rejection"
+        ]
+      }
+    }
+  },
+  "execution": {
+    "execution_id": "example-execution-rejected_input",
+    "workflow_id": "demoAiEvidenceV110",
+    "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0",
+    "execution_mode": "webhook",
+    "status": "rejected_input",
+    "received_at": "2026-01-01T00:00:00Z",
+    "completed_at": "2026-01-01T00:00:01Z"
+  },
+  "trace_id": "example-rejected_input",
+  "source_refs": [],
+  "response_fingerprint": null,
+  "evidence_fingerprint": "cf9d3e37b6f834b256678286a06b5f255eca2bfa797c15d713d6bb256145f25d"
+}

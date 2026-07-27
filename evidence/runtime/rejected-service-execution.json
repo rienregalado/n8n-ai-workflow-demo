@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "capture_kind": "runtime",
+  "scenario": "rejected_service_response",
+  "captured_at": "2026-07-27T02:17:03.964633Z",
+  "http_status": 502,
+  "request": {
+    "request_id": "demo-rejected-service-001",
+    "prompt": "Return a deliberately invalid synthetic service contract.",
+    "mode": "incident_analysis",
+    "scenario": "invalid_service_response"
+  },
+  "workflow_response": {
+    "ok": false,
+    "error": "mock service response failed validation",
+    "evidence": {
+      "schema_version": "2.0",
+      "evidence_id": "evidence-demo-rejected-service-001",
+      "request_id": "demo-rejected-service-001",
+      "status": "rejected_service_response",
+      "synthetic": true,
+      "read_only": true,
+      "received_at": "2026-07-27T02:17:03.883Z",
+      "completed_at": "2026-07-27T02:17:03.953Z",
+      "execution": {
+        "execution_id": "4",
+        "execution_mode": "production",
+        "workflow_id": "demoAiEvidenceV110",
+        "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0"
+      },
+      "source_refs": [
+        {
+          "source_id": "src_ops_001",
+          "source_revision": "rev-3",
+          "content_hash": "ce702f7e36b937ac090ab1391f7a7654970869921f42690bd909ee2922b0ba11",
+          "source_uri": "synthetic://runbooks/readiness"
+        },
+        {
+          "source_id": "src_ops_002",
+          "source_revision": "rev-5",
+          "content_hash": "c8e9f4920d7f997ed266aaef2ab42b14ee7a1776fd0d4e97b6e551fd5c3f9eeb",
+          "source_uri": "synthetic://architecture/context-plane"
+        }
+      ],
+      "trace_id": "demo-rejected-service-001",
+      "response_fingerprint": null,
+      "validation": {
+        "passed": false,
+        "errors": [
+          "service output is empty",
+          "response_fingerprint is not SHA-256",
+          "service did not affirm read_only=true",
+          "required source src_ops_001 is absent",
+          "required source src_ops_002 is absent"
+        ]
+      }
+    }
+  },
+  "execution": {
+    "execution_id": "4",
+    "workflow_id": "demoAiEvidenceV110",
+    "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0",
+    "execution_mode": "production",
+    "status": "rejected_service_response",
+    "received_at": "2026-07-27T02:17:03.883Z",
+    "completed_at": "2026-07-27T02:17:03.953Z"
+  },
+  "trace_id": "demo-rejected-service-001",
+  "source_refs": [
+    {
+      "source_id": "src_ops_001",
+      "source_revision": "rev-3",
+      "content_hash": "ce702f7e36b937ac090ab1391f7a7654970869921f42690bd909ee2922b0ba11",
+      "source_uri": "synthetic://runbooks/readiness"
+    },
+    {
+      "source_id": "src_ops_002",
+      "source_revision": "rev-5",
+      "content_hash": "c8e9f4920d7f997ed266aaef2ab42b14ee7a1776fd0d4e97b6e551fd5c3f9eeb",
+      "source_uri": "synthetic://architecture/context-plane"
+    }
+  ],
+  "response_fingerprint": null,
+  "synthetic": true,
+  "read_only": true,
+  "evidence_fingerprint": "cf0efeaf1edf47be47de33e904d027c6e4774d8958eb53dc11dafce642937eb8"
+}

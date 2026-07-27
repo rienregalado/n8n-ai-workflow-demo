@@ -1,1 +1,1 @@
-"""Repository validation and evidence scripts."""
+"""Validation and runtime evidence tooling for the public demo."""

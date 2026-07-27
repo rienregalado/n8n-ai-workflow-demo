@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "capture_kind": "runtime",
+  "scenario": "rejected_input",
+  "captured_at": "2026-07-27T02:17:03.829685Z",
+  "http_status": 400,
+  "request": {
+    "request_id": "demo-rejected-input-001",
+    "prompt": "",
+    "mode": "status",
+    "scenario": "accepted"
+  },
+  "workflow_response": {
+    "ok": false,
+    "error": "invalid request",
+    "evidence": {
+      "schema_version": "2.0",
+      "evidence_id": "evidence-demo-rejected-input-001",
+      "request_id": "demo-rejected-input-001",
+      "status": "rejected_input",
+      "synthetic": true,
+      "read_only": true,
+      "received_at": "2026-07-27T02:17:03.789Z",
+      "completed_at": "2026-07-27T02:17:03.818Z",
+      "execution": {
+        "execution_id": "3",
+        "execution_mode": "production",
+        "workflow_id": "demoAiEvidenceV110",
+        "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0"
+      },
+      "source_refs": [],
+      "trace_id": "demo-rejected-input-001",
+      "response_fingerprint": null,
+      "validation": {
+        "passed": false,
+        "errors": [
+          "prompt is required"
+        ]
+      }
+    }
+  },
+  "execution": {
+    "execution_id": "3",
+    "workflow_id": "demoAiEvidenceV110",
+    "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0",
+    "execution_mode": "production",
+    "status": "rejected_input",
+    "received_at": "2026-07-27T02:17:03.789Z",
+    "completed_at": "2026-07-27T02:17:03.818Z"
+  },
+  "trace_id": "demo-rejected-input-001",
+  "source_refs": [],
+  "response_fingerprint": null,
+  "synthetic": true,
+  "read_only": true,
+  "evidence_fingerprint": "3fe387678f88e59d4340ec6dfe4d51a4b8dc2da4ee1f2750f515bcf1ad28e692"
+}

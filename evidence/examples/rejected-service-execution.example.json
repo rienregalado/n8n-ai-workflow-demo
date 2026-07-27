@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "capture_kind": "example",
+  "captured_at": "2026-01-01T00:00:00Z",
+  "synthetic": true,
+  "read_only": true,
+  "scenario": "rejected_service_response",
+  "http_status": 502,
+  "request": {
+    "request_id": "demo-rejected-service-001",
+    "prompt": "Return a deliberately invalid synthetic service contract.",
+    "mode": "incident_analysis",
+    "scenario": "invalid_service_response"
+  },
+  "workflow_response": {
+    "ok": false,
+    "evidence": {
+      "schema_version": "2.0",
+      "evidence_id": "evidence-example-rejected_service_response",
+      "request_id": "example-rejected_service_response",
+      "status": "rejected_service_response",
+      "synthetic": true,
+      "read_only": true,
+      "received_at": "2026-01-01T00:00:00Z",
+      "completed_at": "2026-01-01T00:00:01Z",
+      "execution": {
+        "execution_id": "example-execution-rejected_service_response",
+        "execution_mode": "webhook",
+        "workflow_id": "demoAiEvidenceV110",
+        "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0"
+      },
+      "source_refs": [
+        {
+          "source_id": "src_ops_001",
+          "source_revision": "rev-3",
+          "content_hash": "ce702f7e36b937ac090ab1391f7a7654970869921f42690bd909ee2922b0ba11",
+          "source_uri": "synthetic://runbooks/readiness"
+        },
+        {
+          "source_id": "src_ops_002",
+          "source_revision": "rev-5",
+          "content_hash": "c8e9f4920d7f997ed266aaef2ab42b14ee7a1776fd0d4e97b6e551fd5c3f9eeb",
+          "source_uri": "synthetic://architecture/context-plane"
+        }
+      ],
+      "trace_id": "example-rejected_service_response",
+      "response_fingerprint": null,
+      "validation": {
+        "passed": false,
+        "errors": [
+          "synthetic example rejection"
+        ]
+      }
+    }
+  },
+  "execution": {
+    "execution_id": "example-execution-rejected_service_response",
+    "workflow_id": "demoAiEvidenceV110",
+    "workflow_name": "DEMO - Synthetic AI Request Validation and Evidence v1.1.0",
+    "execution_mode": "webhook",
+    "status": "rejected_service_response",
+    "received_at": "2026-01-01T00:00:00Z",
+    "completed_at": "2026-01-01T00:00:01Z"
+  },
+  "trace_id": "example-rejected_service_response",
+  "source_refs": [
+    {
+      "source_id": "src_ops_001",
+      "source_revision": "rev-3",
+      "content_hash": "ce702f7e36b937ac090ab1391f7a7654970869921f42690bd909ee2922b0ba11",
+      "source_uri": "synthetic://runbooks/readiness"
+    },
+    {
+      "source_id": "src_ops_002",
+      "source_revision": "rev-5",
+      "content_hash": "c8e9f4920d7f997ed266aaef2ab42b14ee7a1776fd0d4e97b6e551fd5c3f9eeb",
+      "source_uri": "synthetic://architecture/context-plane"
+    }
+  ],
+  "response_fingerprint": null,
+  "evidence_fingerprint": "a8e1c42608d8dda1fcb6a9e8b544aae947537a59f6f8578680c9f8c75129ccf1"
+}

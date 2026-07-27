@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Runtime evidence suite",
+  "type": "object",
+  "required": [
+    "accepted",
+    "rejected_input",
+    "rejected_service_response"
+  ],
+  "properties": {
+    "accepted": {
+      "$ref": "execution-evidence.schema.json"
+    },
+    "rejected_input": {
+      "$ref": "execution-evidence.schema.json"
+    },
+    "rejected_service_response": {
+      "$ref": "execution-evidence.schema.json"
+    }
+  }
+}

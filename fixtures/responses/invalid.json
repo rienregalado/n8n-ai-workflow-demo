@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "output": "",
+  "model": "synthetic-rule-model-v2",
+  "sources": [
+    {
+      "source_id": "unexpected-source"
+    }
+  ],
+  "response_fingerprint": "not-a-sha256",
+  "trace_id": "demo-rejected-service-001",
+  "read_only": false,
+  "synthetic": true
+}

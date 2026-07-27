@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "validator": "code-node-javascript",
+  "passed": true,
+  "checks": {
+    "code_node_count": 6,
+    "node_executable_found": true,
+    "checked_nodes": [
+      "Normalize and Validate Input",
+      "Build Mock Service Request",
+      "Validate Mock Service Response",
+      "Build Accepted Evidence",
+      "Build Service Failure Evidence",
+      "Build Input Rejection Evidence"
+    ]
+  },
+  "errors": []
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="520" viewBox="0 0 1400 520">
+  <rect width="1400" height="520" rx="22" fill="#10141c"/>
+  <style>
+    .box { fill:#1a2230; stroke:#53657e; stroke-width:2; }
+    .term { fill:#172b24; stroke:#4f9b79; stroke-width:2; }
+    .fail { fill:#321e24; stroke:#b86a78; stroke-width:2; }
+    .text { fill:#eef3fa; font:600 17px system-ui,sans-serif; text-anchor:middle; }
+    .sub { fill:#aebbd0; font:14px system-ui,sans-serif; text-anchor:middle; }
+    .line { stroke:#7f90aa; stroke-width:3; fill:none; marker-end:url(#arrow); }
+  </style>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7f90aa"/></marker></defs>
+  <rect x="35" y="185" width="180" height="100" rx="14" class="box"/><text x="125" y="225" class="text">Webhook</text><text x="125" y="252" class="sub">bounded JSON</text>
+  <rect x="270" y="185" width="210" height="100" rx="14" class="box"/><text x="375" y="225" class="text">Normalize</text><text x="375" y="252" class="sub">allowlist + bounds</text>
+  <rect x="535" y="65" width="215" height="100" rx="14" class="box"/><text x="642" y="105" class="text">Synthetic service</text><text x="642" y="132" class="sub">read-only response</text>
+  <rect x="805" y="65" width="215" height="100" rx="14" class="box"/><text x="912" y="105" class="text">Validate response</text><text x="912" y="132" class="sub">sources + hashes</text>
+  <rect x="1075" y="45" width="275" height="90" rx="14" class="term"/><text x="1212" y="82" class="text">HTTP 200</text><text x="1212" y="108" class="sub">accepted evidence</text>
+  <rect x="1075" y="175" width="275" height="90" rx="14" class="fail"/><text x="1212" y="212" class="text">HTTP 502</text><text x="1212" y="238" class="sub">service rejected</text>
+  <rect x="535" y="335" width="260" height="90" rx="14" class="fail"/><text x="665" y="372" class="text">HTTP 400</text><text x="665" y="398" class="sub">input rejected</text>
+  <path d="M215 235 L270 235" class="line"/><path d="M480 215 C520 180 520 130 535 115" class="line"/><path d="M480 255 C520 300 525 360 535 380" class="line"/>
+  <path d="M750 115 L805 115" class="line"/><path d="M1020 100 L1075 90" class="line"/><path d="M1020 130 C1050 150 1050 205 1075 220" class="line"/>
+  <text x="505" y="155" class="sub">valid</text><text x="510" y="330" class="sub">invalid</text><text x="1042" y="82" class="sub">valid</text><text x="1042" y="190" class="sub">invalid</text>
+  <text x="700" y="480" class="sub">All services, records, identifiers, and evidence are synthetic.</text>
+</svg>
